@@ -91,9 +91,6 @@ export default function DobleImpacto() {
             <p className="text-white/60 text-sm leading-relaxed mb-6">
               Campaña mensual de $50.000 en pauta pagada publicada desde @heypixerls. Tu video llega a miles de personas en La Serena.
             </p>
-            <span className="inline-block bg-amber-400 text-amber-900 text-xs font-black px-4 py-1.5 rounded-full tracking-wide uppercase">
-              720+ seguidores
-            </span>
           </motion.div>
 
         </div>
