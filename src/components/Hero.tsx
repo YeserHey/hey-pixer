@@ -39,7 +39,7 @@ export default function Hero() {
           className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-white/80 text-sm font-medium mb-8"
         >
           <span className="w-2 h-2 rounded-full bg-[#E8007D] animate-pulse" />
-          Av. Cuatro Esquinas 751, La Serena · Solo 20 cupos
+          Av. Cuatro Esquinas 751, La Serena · Solo 10 cupos
         </motion.div>
 
         {/* Headline */}
@@ -99,7 +99,7 @@ export default function Hero() {
             { n: "324", label: "apariciones/día" },
             { n: "18h", label: "de exposición diaria" },
             { n: "3×4m", label: "pantalla LED" },
-            { n: "20", label: "cupos disponibles" },
+            { n: "10", label: "cupos disponibles" },
           ].map((s) => (
             <div key={s.label} className="bg-white/5 border border-white/10 rounded-2xl px-4 py-5">
               <div className="text-3xl font-black text-[#E8007D]">{s.n}</div>

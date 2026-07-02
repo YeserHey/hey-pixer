@@ -39,12 +39,12 @@ export default function Precios() {
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="relative bg-white rounded-3xl border-2 border-[#E8007D] shadow-2xl shadow-[#E8007D]/10 overflow-hidden"
+          className="relative mt-6 bg-white rounded-3xl border-2 border-[#E8007D] shadow-2xl shadow-[#E8007D]/10"
         >
-          {/* Badge top */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <span className="bg-[#E8007D] text-white text-xs font-black px-5 py-1.5 rounded-full shadow-lg tracking-wide uppercase">
-              Solo primeros 20 anunciantes
+          {/* Badge top — fuera del overflow para que no se corte */}
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2">
+            <span className="bg-[#E8007D] text-white text-xs font-black px-5 py-1.5 rounded-full shadow-lg tracking-wide uppercase whitespace-nowrap">
+              Solo primeros 10 anunciantes
             </span>
           </div>
 
@@ -91,7 +91,7 @@ export default function Precios() {
           </div>
 
           {/* Bottom strip */}
-          <div className="bg-[#E8007D]/5 border-t border-[#E8007D]/10 px-8 sm:px-12 py-4 text-center text-sm text-gray-500">
+          <div className="bg-[#E8007D]/5 border-t border-[#E8007D]/10 px-8 sm:px-12 py-4 text-center text-sm text-gray-500 rounded-b-3xl">
             Precio regular $500.000/mes a partir del segundo mes. Puedes cancelar en cualquier momento.
           </div>
         </motion.div>

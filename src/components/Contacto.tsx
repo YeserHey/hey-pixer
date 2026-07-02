@@ -161,7 +161,7 @@ export default function Contacto() {
               <div className="text-3xl mb-2">⚡</div>
               <h4 className="font-bold text-[#1A1A1A] mb-2">Oferta limitada</h4>
               <p className="text-sm text-gray-600">
-                Solo quedan <strong className="text-[#E8007D]">20 cupos</strong> a precio de lanzamiento. Una vez agotados, el precio vuelve a $500.000/mes.
+                Solo quedan <strong className="text-[#E8007D]">10 cupos</strong> a precio de lanzamiento. Una vez agotados, el precio vuelve a $500.000/mes.
               </p>
             </div>
           </motion.div>

@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "Hey! Pixer — Publicidad LED en La Serena",
   description:
-    "Pantalla LED 3x4 metros en Av. Cuatro Esquinas 751, La Serena. 324 apariciones por día frente a conductores y peatones. Solo 20 cupos disponibles.",
+    "Pantalla LED 3x4 metros en Av. Cuatro Esquinas 751, La Serena. 324 apariciones por día frente a conductores y peatones. Solo 10 cupos disponibles.",
   openGraph: {
     title: "Hey! Pixer — Publicidad LED en La Serena",
     description:
