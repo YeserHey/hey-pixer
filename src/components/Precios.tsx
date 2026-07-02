@@ -1,17 +1,40 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
 
-const checks = [
-  "Producción del aviso de 10 segundos",
-  "Programación y subida a pantalla",
-  "300 apariciones diarias garantizadas",
-  "18 horas de exposición (6am–12am)",
+const checksLanzamiento = [
+  "300 apariciones diarias en pantalla LED",
+  "Horario 6am a 12am (18 horas)",
+  "Pantalla 3x4 metros full color",
+  "Cambios de video cuando necesites",
   "Sin permanencia mínima",
-  "Soporte técnico incluido",
 ];
+
+const checksRegular = [
+  "Todo lo del plan lanzamiento",
+  "Campaña mensual en Instagram @heypixerls",
+  "Tu video como colaboración en redes",
+  "Alcance a la audiencia digital de Hey Pixer",
+  "Presencia física Y digital simultánea",
+  "$50.000 en pauta digital incluida",
+];
+
+function Check({ text, dark = false }: { text: string; dark?: boolean }) {
+  return (
+    <li className="flex items-start gap-3 text-sm">
+      <svg
+        className={`w-5 h-5 flex-shrink-0 mt-0.5 ${dark ? "text-[#E8007D]" : "text-[#E8007D]"}`}
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+      </svg>
+      <span className={dark ? "text-white/80" : "text-gray-700"}>{text}</span>
+    </li>
+  );
+}
 
 export default function Precios() {
   const ref = useRef(null);
@@ -19,82 +42,132 @@ export default function Precios() {
 
   return (
     <section id="precios" className="py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+
+        {/* Encabezado */}
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
-          className="text-center mb-14"
+          className="text-center mb-16"
         >
           <span className="inline-block text-[#E8007D] font-bold text-sm uppercase tracking-widest mb-3">
-            Oferta de lanzamiento
+            Planes disponibles
           </span>
           <h2 className="text-3xl sm:text-4xl font-black text-[#1A1A1A]">
-            Precio transparente, todo incluido
+            Elige tu plan
           </h2>
+          <p className="mt-4 text-gray-500 text-lg max-w-lg mx-auto">
+            Pantalla LED sola o con campaña digital incluida. Sin letras chicas.
+          </p>
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="relative mt-6 bg-white rounded-3xl border-2 border-[#E8007D] shadow-2xl shadow-[#E8007D]/10"
-        >
-          {/* Badge top — fuera del overflow para que no se corte */}
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-            <span className="bg-[#E8007D] text-white text-xs font-black px-5 py-1.5 rounded-full shadow-lg tracking-wide uppercase whitespace-nowrap">
-              Solo primeros 10 anunciantes
-            </span>
-          </div>
+        {/* Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
 
-          <div className="pt-10 pb-8 px-8 sm:px-12">
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
-              {/* Pricing */}
-              <div className="text-center sm:text-left">
-                <div className="flex items-center gap-3 justify-center sm:justify-start mb-2">
-                  <span className="text-2xl text-gray-300 line-through font-bold">$500.000/mes</span>
+          {/* ── PLAN LANZAMIENTO ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative mt-6"
+          >
+            {/* Badge */}
+            <div className="absolute -top-4 left-8">
+              <span className="bg-[#E8007D] text-white text-xs font-black px-4 py-1.5 rounded-full shadow-lg tracking-wide uppercase whitespace-nowrap">
+                Solo 10 cupos
+              </span>
+            </div>
+
+            <div className="bg-white rounded-3xl border-2 border-[#E8007D] shadow-xl shadow-[#E8007D]/10 overflow-hidden">
+              <div className="px-8 pt-10 pb-8">
+                {/* Precio */}
+                <div className="mb-6">
+                  <span className="text-lg text-gray-300 line-through font-semibold block mb-1">
+                    $500.000/mes
+                  </span>
+                  <span className="text-5xl font-black text-[#E8007D] leading-none">
+                    $250.000
+                  </span>
+                  <span className="text-gray-400 font-medium text-base block mt-1">/mes · el primer mes</span>
                 </div>
-                <div className="text-6xl font-black text-[#E8007D] leading-none">
-                  $250.000
-                </div>
-                <div className="text-lg text-gray-500 font-medium mt-1">el primer mes</div>
-                <p className="mt-3 text-sm text-gray-400">
-                  Sin permanencia mínima · Todo incluido
-                </p>
+
+                {/* Checklist */}
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Qué incluye</p>
+                <ul className="space-y-3 mb-8">
+                  {checksLanzamiento.map((c) => <Check key={c} text={c} />)}
+                </ul>
+
+                {/* CTA */}
                 <a
                   href="#contacto"
-                  className="mt-6 inline-flex items-center bg-[#E8007D] hover:bg-[#C4006A] text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg shadow-[#E8007D]/30 transition-all hover:scale-105"
+                  className="flex items-center justify-center gap-2 bg-[#E8007D] hover:bg-[#C4006A] text-white font-bold py-4 rounded-2xl shadow-lg shadow-[#E8007D]/25 transition-all hover:scale-105 text-base"
                 >
                   Quiero este precio
-                  <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </a>
               </div>
 
-              {/* Checklist */}
-              <div className="flex-shrink-0 w-full sm:w-auto sm:max-w-xs">
-                <p className="text-sm font-bold text-gray-400 uppercase tracking-wide mb-4">Qué incluye</p>
-                <ul className="space-y-3">
-                  {checks.map((c) => (
-                    <li key={c} className="flex items-start gap-3 text-sm text-gray-700">
-                      <svg className="w-5 h-5 text-[#E8007D] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
-                      </svg>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
+              {/* Nota */}
+              <div className="bg-[#E8007D]/5 border-t border-[#E8007D]/10 px-8 py-3 text-xs text-gray-400 text-center">
+                Solo pantalla LED. Precio sube a $500.000 al completar los 10 cupos.
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Bottom strip */}
-          <div className="bg-[#E8007D]/5 border-t border-[#E8007D]/10 px-8 sm:px-12 py-4 text-center text-sm text-gray-500 rounded-b-3xl">
-            Precio regular $500.000/mes a partir del segundo mes. Puedes cancelar en cualquier momento.
-          </div>
-        </motion.div>
+          {/* ── PLAN REGULAR ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="relative mt-6"
+          >
+            {/* Badge dorado */}
+            <div className="absolute -top-4 left-8">
+              <span className="bg-amber-400 text-amber-900 text-xs font-black px-4 py-1.5 rounded-full shadow-lg tracking-wide uppercase whitespace-nowrap">
+                Más popular
+              </span>
+            </div>
+
+            <div className="bg-[#1A1A2E] rounded-3xl shadow-2xl overflow-hidden">
+              <div className="px-8 pt-10 pb-8">
+                {/* Precio */}
+                <div className="mb-6">
+                  <span className="text-5xl font-black text-[#E8007D] leading-none">
+                    $500.000
+                  </span>
+                  <span className="text-white/50 font-medium text-base block mt-1">/mes · pantalla + redes sociales</span>
+                </div>
+
+                {/* Checklist */}
+                <p className="text-xs font-bold text-white/30 uppercase tracking-widest mb-4">Qué incluye</p>
+                <ul className="space-y-3 mb-8">
+                  {checksRegular.map((c) => <Check key={c} text={c} dark />)}
+                </ul>
+
+                {/* CTA */}
+                <a
+                  href="#contacto"
+                  className="flex items-center justify-center gap-2 bg-white hover:bg-gray-100 text-[#1A1A2E] font-bold py-4 rounded-2xl transition-all hover:scale-105 text-base"
+                >
+                  Quiero pantalla + redes
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </a>
+              </div>
+
+              {/* Nota */}
+              <div className="border-t border-white/10 px-8 py-3 text-xs text-white/30 text-center">
+                La campaña digital amplifica tu impacto más allá de la pantalla.
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
       </div>
     </section>
   );
