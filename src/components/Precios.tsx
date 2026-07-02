@@ -7,7 +7,7 @@ import { useRef } from "react";
 const checks = [
   "Producción del aviso de 10 segundos",
   "Programación y subida a pantalla",
-  "324 apariciones diarias garantizadas",
+  "300 apariciones diarias garantizadas",
   "18 horas de exposición (6am–12am)",
   "Sin permanencia mínima",
   "Soporte técnico incluido",

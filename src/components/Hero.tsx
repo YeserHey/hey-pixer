@@ -96,7 +96,7 @@ export default function Hero() {
           className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4"
         >
           {[
-            { n: "324", label: "apariciones/día" },
+            { n: "300", label: "apariciones/día" },
             { n: "18h", label: "de exposición diaria" },
             { n: "3×4m", label: "pantalla LED" },
             { n: "10", label: "cupos disponibles" },
