@@ -11,6 +11,14 @@ const checksLanzamiento = [
   "Sin permanencia mínima",
 ];
 
+const checksEmprendedor = [
+  "150 apariciones diarias en pantalla LED",
+  "Horario 6am a 12am (18 horas)",
+  "Pantalla 3x4 metros full color",
+  "Contrato mínimo 3 meses ($450.000)",
+  "Pagas $225.000 al iniciar y $225.000 a los 30 días",
+];
+
 const checksRegular = [
   "Todo lo del plan lanzamiento",
   "Campaña mensual en Instagram @heypixerls",
@@ -42,7 +50,7 @@ export default function Precios() {
 
   return (
     <section id="precios" className="py-24 bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
         {/* Encabezado */}
         <motion.div
@@ -64,7 +72,48 @@ export default function Precios() {
         </motion.div>
 
         {/* Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+
+          {/* ── PLAN EMPRENDEDOR ── */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="relative mt-6"
+          >
+            <div className="absolute -top-4 left-8">
+              <span className="bg-[#1A1A1A] text-white text-xs font-black px-4 py-1.5 rounded-full shadow-lg tracking-wide uppercase whitespace-nowrap">
+                Emprendedor
+              </span>
+            </div>
+
+            <div className="bg-white rounded-3xl border border-gray-200 shadow-xl overflow-hidden">
+              <div className="px-8 pt-10 pb-8">
+                <div className="mb-6">
+                  <span className="text-5xl font-black text-[#E8007D] leading-none">
+                    $150.000
+                  </span>
+                  <span className="text-gray-400 font-medium text-base block mt-1">/mes · mínimo 3 meses</span>
+                </div>
+
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Qué incluye</p>
+                <ul className="space-y-3 mb-8">
+                  {checksEmprendedor.map((c) => <Check key={c} text={c} />)}
+                </ul>
+
+                <a
+                  href="#contacto"
+                  className="flex items-center justify-center gap-2 bg-[#1A1A1A] hover:bg-black text-white font-bold py-4 rounded-2xl transition-all hover:scale-105 text-base"
+                >
+                  Quiero este plan →
+                </a>
+              </div>
+
+              <div className="bg-gray-50 border-t border-gray-100 px-8 py-3 text-xs text-gray-400 text-center">
+                Solo pantalla LED. Contrato mínimo de 3 meses.
+              </div>
+            </div>
+          </motion.div>
 
           {/* ── PLAN LANZAMIENTO ── */}
           <motion.div
